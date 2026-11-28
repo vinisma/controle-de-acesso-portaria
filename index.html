@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Configurações da página e conexão com o CSS -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema acadêmico de controle de acesso à portaria.">
+    <title>Portaria | Controle de Acesso</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 12. VLIBRAS - Tradução automatizada para Libras -->
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js" async></script>
+</head>
+
+<body>
+
+    <!-- 01. ACESSIBILIDADE -->
+    <!-- Atalho para quem utiliza teclado ou leitor de tela -->
+    <a href="#conteudo" class="atalho">Pular para o conteúdo</a>
+
+    <section class="barra-acessibilidade" aria-label="Ferramentas de acessibilidade">
+        <strong>Acessibilidade</strong>
+
+        <div class="controles-acessibilidade">
+            <button id="diminuir-fonte" aria-label="Diminuir tamanho da fonte">A−</button>
+            <button id="aumentar-fonte" aria-label="Aumentar tamanho da fonte">A+</button>
+            <button id="contraste" aria-pressed="false">Alto contraste</button>
+            <button id="tema" aria-pressed="false">Tema escuro</button>
+            <button id="leitura">Ouvir conteúdo</button>
+            <button id="parar-leitura">Parar leitura</button>
+            <button id="destacar" aria-pressed="false">Destacar controles</button>
+            <button id="restaurar">Restaurar</button>
+        </div>
+    </section>
+
+    <!-- 02. IDENTIDADE VISUAL DO SISTEMA -->
+    <header class="cabecalho">
+        <div class="identidade">
+            <div class="simbolo" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="34" height="34" fill="none">
+                    <path d="M24 4L41 11V24C41 34 31 41 24 44C17 41 7 34 7 24V11L24 4Z"
+                          stroke="currentColor" stroke-width="3"/>
+                    <path d="M16 24L22 30L33 18"
+                          stroke="currentColor" stroke-width="3"/>
+                </svg>
+            </div>
+
+            <div>
+                <strong>Sistema de Portaria</strong>
+                <span>Controle de acesso institucional</span>
+            </div>
+        </div>
+
+        <span class="identificacao">Projeto acadêmico</span>
+    </header>
+
+    <div class="estrutura">
+
+        <!-- 03. MENU DE NAVEGAÇÃO -->
+        <!-- data-page indica a seção que será aberta pelo JavaScript -->
+        <aside>
+            <p class="menu-titulo">MENU PRINCIPAL</p>
+
+            <nav aria-label="Menu principal">
+                <button data-page="painel" class="active" aria-current="page">Visão geral</button>
+                <button data-page="cadastro">Usuários</button>
+                <button data-page="acesso">Registrar acesso</button>
+                <button data-page="historico">Histórico</button>
+                <button data-page="avisos">Notificações</button>
+                <button data-page="ajuda">Ajuda e acessibilidade</button>
+            </nav>
+
+            <div class="menu-rodape">
+                <strong>Modo demonstração</strong>
+                <p>Dados fictícios e armazenamento local.</p>
+            </div>
+        </aside>
+
+        <!-- 04. CONTEÚDO PRINCIPAL -->
+        <main id="conteudo" tabindex="-1">
+
+            <div class="cabecalho-pagina">
+                <div>
+                    <p class="localizacao">Portaria / Painel administrativo</p>
+                    <h1 id="titulo" tabindex="-1">Visão geral</h1>
+                </div>
+
+                <span class="status">Modo simulado</span>
+            </div>
+
+            <!-- Mensagens anunciadas também pelos leitores de tela -->
+            <div id="mensagem" role="status" aria-live="polite" aria-atomic="true"></div>
+
+            <!-- 05. PAINEL DE ESTATÍSTICAS -->
+            <section id="painel" class="page" aria-label="Visão geral">
+                <p>Acompanhe as movimentações e a presença na instituição.</p>
+
+                <div class="stats">
+                    <article>
+                        <span>Presentes agora</span>
+                        <strong id="presentes">0</strong>
+                    </article>
+
+                    <article>
+                        <span>Entradas hoje</span>
+                        <strong id="entradas">0</strong>
+                    </article>
+
+                    <article>
+                        <span>Saídas hoje</span>
+                        <strong id="saidas">0</strong>
+                    </article>
+
+                    <article>
+                        <span>Acessos negados hoje</span>
+                        <strong id="negados">0</strong>
+                    </article>
+                </div>
+
+                <article>
+                    <div class="titulo-card">
+                        <h2>Presença ativa</h2>
+                        <button class="primary" data-page="acesso">Registrar acesso</button>
+                    </div>
+
+                    <!-- Tabela atualizada automaticamente -->
+                    <div class="tablewrap" tabindex="0" role="region" aria-label="Tabela de presença ativa">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Nome</th>
+                                    <th scope="col">Perfil</th>
+                                    <th scope="col">Código</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lista-presenca"></tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article>
+                    <h2>Sobre o sistema</h2>
+                    <p>O sistema permite cadastrar usuários, controlar permissões,
+                       registrar entradas e saídas e consultar o histórico de acessos.</p>
+
+                    <details>
+                        <summary>Códigos para demonstração</summary>
+                        <p>A001 — Discente autorizado.</p>
+                        <p>S001 — Servidor autorizado.</p>
+                        <p>V001 — Visitante autorizado.</p>
+                        <p>V002 — Visitante sem autorização.</p>
+                        <p>Utilize somente dados fictícios durante os testes.</p>
+                    </details>
+                </article>
+            </section>
+
+            <!-- 06. CADASTRO DE USUÁRIOS -->
+            <section id="cadastro" class="page" aria-label="Cadastro de usuários" hidden>
+
+                <article>
+                    <h2>Novo cadastro</h2>
+                    <p>Preencha os dados para registrar um usuário no sistema.</p>
+
+                    <form id="form-cadastro">
+                        <div class="fields">
+
+                            <!-- Nome e identificação obrigatórios -->
+                            <label>
+                                Nome completo
+                                <input name="nome" maxlength="100" required>
+                            </label>
+
+                            <label>
+                                Matrícula ou código
+                                <input name="codigo" maxlength="24" required>
+                            </label>
+
+                            <!-- Categoria do usuário -->
+                            <label>
+                                Perfil
+                                <select name="perfil">
+                                    <option>Discente</option>
+                                    <option>Servidor</option>
+                                    <option>Visitante</option>
+                                </select>
+                            </label>
+
+                            <!-- Orientação opcional para atendimento acessível -->
+                            <label>
+                                Orientação de acessibilidade
+                                <input name="acessibilidade" maxlength="150"
+                                       placeholder="Opcional">
+                            </label>
+
+                            <!-- Local em que o acesso será permitido -->
+                            <label>
+                                Local autorizado
+                                <input name="local" value="Portaria" required>
+                            </label>
+
+                            <!-- Intervalo permitido para entrada -->
+                            <label>
+                                Início do horário permitido
+                                <input type="time" name="inicio" value="00:00" required>
+                            </label>
+
+                            <label>
+                                Fim do horário permitido
+                                <input type="time" name="fim" value="23:59" required>
+                            </label>
+
+                            <!-- Indica se o usuário pode entrar -->
+                            <label class="check">
+                                <input type="checkbox" name="autorizado" checked>
+                                Acesso autorizado
+                            </label>
+
+                        </div>
+
+                        <button type="submit" class="primary">Cadastrar usuário</button>
+                        <button type="reset" class="secondary">Limpar campos</button>
+                    </form>
+                </article>
+
+                <article>
+                    <h2>Usuários cadastrados</h2>
+
+                    <div class="tablewrap" tabindex="0" role="region" aria-label="Tabela de usuários">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Nome</th>
+                                    <th scope="col">Código</th>
+                                    <th scope="col">Perfil</th>
+                                    <th scope="col">Autorização</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lista-usuarios"></tbody>
+                        </table>
+                    </div>
+
+                    <button id="inativos" class="secondary">
+                        Verificar visitantes inativos (45 dias)
+                    </button>
+                </article>
+            </section>
+
+            <!-- 07. REGISTRO DE ACESSO -->
+            <section id="acesso" class="page" aria-label="Registro de acesso" hidden>
+
+                <article>
+                    <h2>Identificação e permissão</h2>
+                    <p>Todos os métodos de identificação são simulados.
+                       Nenhum dado biométrico real é coletado.</p>
+
+                    <form id="form-acesso">
+                        <div class="fields">
+
+                            <!-- Método escolhido para identificação -->
+                            <label>
+                                Método de identificação
+                                <select name="metodo">
+                                    <option>Código</option>
+                                    <option>Credencial simulada</option>
+                                    <option>Biometria simulada</option>
+                                    <option>Atendimento presencial simulado</option>
+                                </select>
+                            </label>
+
+                            <label>
+                                Matrícula ou código
+                                <input name="codigo" placeholder="Ex.: A001" required>
+                            </label>
+
+                            <!-- Define a movimentação realizada -->
+                            <label>
+                                Movimentação
+                                <select name="tipo">
+                                    <option>Entrada</option>
+                                    <option>Saída</option>
+                                </select>
+                            </label>
+
+                            <label>
+                                Local
+                                <input name="local" value="Portaria" required>
+                            </label>
+
+                        </div>
+
+                        <button type="submit" class="primary">Verificar e registrar</button>
+                        <button type="reset" class="secondary">Limpar campos</button>
+                    </form>
+                </article>
+
+                <article>
+                    <h2>Resultado da última tentativa</h2>
+                    <p id="resultado">Nenhuma tentativa nesta sessão.</p>
+                </article>
+            </section>
+
+            <!-- 08. HISTÓRICO E FILTROS -->
+            <section id="historico" class="page" aria-label="Histórico de acessos" hidden>
+
+                <article>
+                    <h2>Registro de movimentações</h2>
+
+                    <div class="fields">
+                        <label>
+                            Buscar por nome ou código
+                            <input id="busca" placeholder="Digite para pesquisar">
+                        </label>
+
+                        <label>
+                            Resultado do acesso
+                            <select id="filtro">
+                                <option value="">Todos</option>
+                                <option>Permitido</option>
+                                <option>Negado</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="tablewrap" tabindex="0" role="region" aria-label="Tabela de histórico">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Data e hora</th>
+                                    <th scope="col">Usuário</th>
+                                    <th scope="col">Tipo / local</th>
+                                    <th scope="col">Resultado</th>
+                                    <th scope="col">Motivo</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lista-historico"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="total-registros" class="texto-secundario" role="status"></p>
+                </article>
+            </section>
+
+            <!-- 09. NOTIFICAÇÕES -->
+            <section id="avisos" class="page" aria-label="Notificações" hidden>
+                <article>
+                    <div class="titulo-card">
+                        <h2>Avisos aos responsáveis</h2>
+                        <button id="ler-todas" class="secondary">Marcar todas como lidas</button>
+                    </div>
+
+                    <p>Simulação de notificações. Nenhum SMS ou aviso real é enviado.</p>
+
+                    <div id="lista-avisos"></div>
+                </article>
+            </section>
+
+            <!-- 10. AJUDA E INSTRUÇÕES DE ACESSIBILIDADE -->
+            <section id="ajuda" class="page" aria-label="Ajuda e acessibilidade" hidden>
+                <article>
+                    <h2>Como utilizar o sistema</h2>
+
+                    <ol class="instrucoes">
+                        <li>Abra a opção Usuários e realize um cadastro.</li>
+                        <li>Acesse Registrar acesso e informe o código cadastrado.</li>
+                        <li>Escolha a entrada ou saída e confirme.</li>
+                        <li>Consulte a movimentação no histórico.</li>
+                        <li>Verifique as notificações geradas pelo sistema.</li>
+                    </ol>
+                </article>
+
+                <article>
+                    <h2>Recursos de acessibilidade</h2>
+
+                    <dl class="recursos">
+                        <dt>VLibras</dt>
+                        <dd>Tradução automatizada de conteúdos para Libras, quando disponível.</dd>
+
+                        <dt>TalkBack e NVDA</dt>
+                        <dd>Utilize o leitor de tela do seu dispositivo para navegar.</dd>
+
+                        <dt>Leitura em voz alta</dt>
+                        <dd>Leia os textos da tela atual pelo sintetizador de voz do navegador.</dd>
+
+                        <dt>Ajuste de fonte</dt>
+                        <dd>Utilize A+ ou A− para alterar o tamanho dos textos.</dd>
+
+                        <dt>Contraste e tema escuro</dt>
+                        <dd>Altere as cores da interface conforme sua preferência.</dd>
+
+                        <dt>Navegação pelo teclado</dt>
+                        <dd>Tab avança, Shift + Tab retorna e Enter ativa um controle.</dd>
+                    </dl>
+                </article>
+
+                <article>
+                    <h2>Sobre a demonstração</h2>
+                    <p>Este é um protótipo acadêmico desenvolvido em HTML, CSS e JavaScript.
+                       Não realiza autenticação biométrica real e não substitui um sistema
+                       de segurança profissional.</p>
+                </article>
+            </section>
+
+            <!-- 11. RODAPÉ -->
+            <footer>
+                <span>Sistema de Controle de Acesso à Portaria</span>
+                <span>IFPA — Campus Marabá Industrial | Projeto acadêmico</span>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- 12. VLIBRAS -->
+    <!-- Serviço externo gratuito. Necessita de conexão com a internet. -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js" async
+            onload="if (window.VLibras) new window.VLibras.Widget('https://vlibras.gov.br/app');">
+    </script>
+
+    <!-- 13. JAVASCRIPT DO SISTEMA -->
+    <script src="script.js" defer></script>
+
+</body>
+</html>

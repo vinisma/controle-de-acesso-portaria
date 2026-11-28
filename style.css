@@ -1,0 +1,491 @@
+
+/* 01. CORES E CONFIGURAÇÕES GERAIS */
+
+:root {
+    --verde: #285b3e;
+    --verde-claro: #e6efe8;
+    --fundo: #f4f6f5;
+    --superficie: #ffffff;
+    --texto: #24332b;
+    --secundario: #586a60;
+    --borda: #d7dfd9;
+    --sucesso: #17663d;
+    --erro: #a52c2c;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 100%;
+    color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+button, input, select { font: inherit; }
+
+h1 { font-size: 1.9rem; margin: 0; }
+h2 { font-size: 1.15rem; margin: 0 0 14px; }
+p { color: var(--secundario); }
+
+/* 02. BARRA DE ACESSIBILIDADE */
+
+.barra-acessibilidade {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 9px 24px;
+    background: var(--verde-claro);
+    border-bottom: 1px solid var(--borda);
+    font-size: 0.85rem;
+}
+
+.controles-acessibilidade {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.barra-acessibilidade button {
+    padding: 5px 10px;
+    color: var(--texto);
+    background: transparent;
+    border: 1px solid var(--borda);
+}
+
+.barra-acessibilidade button:hover,
+.barra-acessibilidade button[aria-pressed="true"] {
+    background: var(--verde);
+    color: white;
+}
+
+/* Atalho utilizado por pessoas que navegam pelo teclado */
+.atalho {
+    position: fixed;
+    top: -200px;
+    left: 12px;
+    z-index: 9999;
+    padding: 12px;
+    background: white;
+    color: black;
+}
+
+.atalho:focus { top: 12px; }
+
+/* 03. CABEÇALHO INSTITUCIONAL */
+
+.cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 18px 28px;
+    background: var(--verde);
+    color: white;
+}
+
+.identidade {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.identidade strong { display: block; font-size: 1.3rem; }
+.identidade span { display: block; font-size: 0.85rem; }
+.simbolo { display: flex; align-items: center; }
+.identificacao { font-size: 0.85rem; }
+
+/* 04. ESTRUTURA E MENU LATERAL */
+
+.estrutura {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    min-height: 85vh;
+}
+
+aside {
+    background: var(--superficie);
+    border-right: 1px solid var(--borda);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-titulo {
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 0 0 15px 10px;
+}
+
+nav { display: grid; gap: 5px; }
+
+nav button {
+    text-align: left;
+    background: transparent;
+    color: var(--texto);
+    border-left: 3px solid transparent;
+}
+
+nav button:hover { background: var(--fundo); }
+
+nav button.active {
+    color: var(--texto);
+    background: var(--verde-claro);
+    border-left-color: var(--verde);
+}
+
+.menu-rodape {
+    margin-top: auto;
+    padding: 22px 10px 0;
+    font-size: 0.8rem;
+}
+
+/* 05. CONTEÚDO PRINCIPAL */
+
+main {
+    min-width: 0;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 28px 32px;
+}
+
+.cabecalho-pagina {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.localizacao {
+    margin: 0 0 5px;
+    font-size: 0.8rem;
+}
+
+.status {
+    background: var(--verde-claro);
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+}
+
+/* 06. CARTÕES E ESTATÍSTICAS */
+
+article {
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 5px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.stats article { border-top: 3px solid var(--verde); }
+
+.stats span {
+    font-size: 0.85rem;
+    color: var(--secundario);
+}
+
+.stats strong {
+    display: block;
+    font-size: 2rem;
+    color: var(--sucesso);
+    margin-top: 8px;
+}
+
+.titulo-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.titulo-card h2 { margin: 0; }
+
+details {
+    border-top: 1px solid var(--borda);
+    padding-top: 12px;
+}
+
+summary { cursor: pointer; font-weight: bold; }
+details p { margin: 5px 0; }
+
+/* 07. FORMULÁRIOS */
+
+.fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 18px 0;
+}
+
+label {
+    display: grid;
+    gap: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+input, select {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 10px;
+    background: var(--superficie);
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    border-radius: 4px;
+}
+
+input::placeholder { color: var(--secundario); }
+
+.check { display: flex; align-items: center; }
+.check input { width: 18px; min-height: 18px; }
+
+/* 08. BOTÕES */
+
+button {
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    min-height: 36px;
+}
+
+.primary { background: var(--verde); color: white; }
+.primary:hover { filter: brightness(0.9); }
+
+.secondary {
+    background: var(--verde-claro);
+    color: var(--texto);
+    border: 1px solid var(--borda);
+}
+
+.secondary:hover { filter: brightness(0.95); }
+
+form .secondary { margin-left: 5px; }
+#inativos { margin-top: 15px; }
+
+/* 09. TABELAS */
+
+.tablewrap { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.85rem;
+}
+
+th {
+    background: var(--fundo);
+    color: var(--texto);
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid var(--borda);
+    overflow-wrap: anywhere;
+}
+
+.ok { color: var(--sucesso); font-weight: bold; }
+.bad { color: var(--erro); font-weight: bold; }
+
+.texto-secundario {
+    color: var(--secundario);
+    font-size: 0.85rem;
+}
+
+/* 10. MENSAGENS E NOTIFICAÇÕES */
+
+#mensagem:not(:empty) {
+    padding: 12px 15px;
+    margin-bottom: 18px;
+    border: 1px solid var(--sucesso);
+    border-left: 4px solid var(--sucesso);
+    background: var(--superficie);
+    color: var(--sucesso);
+}
+
+#mensagem.erro {
+    color: var(--erro);
+    border-color: var(--erro);
+}
+
+.notice {
+    background: var(--fundo);
+    border: 1px solid var(--borda);
+    border-left: 3px solid var(--verde);
+    margin: 12px 0;
+    padding: 12px 15px;
+}
+
+.notice p { margin: 3px 0; }
+.notice button { margin-top: 10px; }
+
+/* 11. AJUDA E RODAPÉ */
+
+.instrucoes { padding-left: 22px; }
+.instrucoes li { margin: 10px 0; }
+
+.recursos dt {
+    font-weight: bold;
+    color: var(--texto);
+    margin-top: 14px;
+}
+
+.recursos dd {
+    margin: 4px 0 12px;
+    color: var(--secundario);
+}
+
+footer {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-top: 1px solid var(--borda);
+    padding-top: 18px;
+    margin-top: 25px;
+    font-size: 0.8rem;
+    color: var(--secundario);
+}
+
+[hidden] { display: none !important; }
+
+/* 12. NAVEGAÇÃO PELO TECLADO */
+
+/* Mostra claramente qual elemento está selecionado */
+:focus-visible {
+    outline: 3px solid #c47c00;
+    outline-offset: 3px;
+}
+
+/* Destaca todos os controles quando solicitado */
+.destacar :is(button, input, select, a, summary) {
+    box-shadow: inset 0 0 0 2px currentColor;
+}
+
+/* 13. MODO ESCURO */
+
+/* Altera as variáveis sem precisar repetir todo o CSS */
+html.escuro {
+    color-scheme: dark;
+    --verde: #356347;
+    --verde-claro: #304437;
+    --fundo: #181e1a;
+    --superficie: #222b25;
+    --texto: #edf3ef;
+    --secundario: #c1cec5;
+    --borda: #526057;
+    --sucesso: #a1e5b1;
+    --erro: #ffaaaa;
+}
+
+/* 14. ALTO CONTRASTE */
+
+html.contraste {
+    color-scheme: dark;
+    --verde: #ffff00;
+    --verde-claro: #000000;
+    --fundo: #000000;
+    --superficie: #000000;
+    --texto: #ffffff;
+    --secundario: #ffffff;
+    --borda: #ffffff;
+    --sucesso: #aaffaa;
+    --erro: #ffaaaa;
+}
+
+.contraste .cabecalho {
+    background: black;
+    color: yellow;
+    border-bottom: 2px solid yellow;
+}
+
+.contraste button,
+.contraste input,
+.contraste select {
+    background: black;
+    color: yellow;
+    border: 1px solid yellow;
+}
+
+.contraste button.active,
+.contraste button[aria-pressed="true"],
+.contraste .primary {
+    background: yellow;
+    color: black;
+}
+
+.contraste :focus-visible {
+    outline: 3px solid yellow;
+    outline-offset: 4px;
+}
+
+/* 15. ESPAÇAMENTO DE LEITURA */
+
+html.espacamento body {
+    line-height: 1.9;
+    letter-spacing: 0.04em;
+    word-spacing: 0.08em;
+}
+
+/* 16. RESPONSIVIDADE */
+
+/* Adapta o layout para telas menores e textos ampliados */
+@media (max-width: 1050px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 800px) {
+    .estrutura { grid-template-columns: minmax(0, 1fr); }
+
+    aside {
+        padding: 14px;
+        border-right: 0;
+        border-bottom: 1px solid var(--borda);
+    }
+
+    nav { display: flex; flex-wrap: wrap; }
+    .menu-rodape { display: none; }
+    main { padding: 20px 16px; }
+    .fields { grid-template-columns: minmax(0, 1fr); }
+    .cabecalho { padding: 16px; }
+    .barra-acessibilidade { padding: 10px 16px; }
+}
+
+@media (max-width: 450px) {
+    .stats { grid-template-columns: minmax(0, 1fr); }
+    article { padding: 15px; }
+    h1 { font-size: 1.5rem; }
+}
+
+/* Evita movimentos quando o usuário solicita menos animações */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
